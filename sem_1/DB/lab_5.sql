@@ -39,11 +39,12 @@ SELECT avg(max_speed_kmh) FROM motorcycles;
 
 
 SELECT '10. Sum of speed and price' AS info;
-SELECT max_speed_kmh + price FROM motorcycles;
+SELECT max_speed_kmh + price AS speed_price_sum
+FROM motorcycles;
 
 
 SELECT '11. Price per km/h' AS info;
-SELECT name, price / max_speed_kmh AS price_for_kmh
+SELECT name, price * 100 / max_speed_kmh AS price_for_100_kmh
 FROM motorcycles;
 
 
@@ -86,7 +87,7 @@ RIGHT JOIN sales AS s ON m.id = s.motorcycle_id
 WHERE month(sold_at) BETWEEN 4 AND 9
 ORDER BY s.price;
 
-SELECT '20. Motorcycles with speed between 190 and 220' AS info;
+SELECT '20. Motorcycles with speed between 190 and 210' AS info;
 SELECT id, name FROM motorcycles
 WHERE max_speed_kmh BETWEEN 190 AND 210
 ORDER BY max_speed_kmh;
